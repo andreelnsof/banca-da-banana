@@ -33,8 +33,8 @@ Abra `http://localhost:8080` em **duas abas**: numa reserve uma palma e veja a o
 4. **Chaves (local):** copie `.env.example` para `.env`, preencha com a *Project URL* e a chave *anon / publishable* (*Project Settings > API*) e rode `node scripts/build.mjs`. Isso gera `js/env.js`, que o app lê. Nem `.env` nem `js/env.js` vão para o Git.
 5. **Detecção por IA** (opcional, mas recomendado):
    ```bash
-   supabase functions deploy detectar-palmas
-   supabase secrets set ANTHROPIC_API_KEY=sk-ant-...
+   supabase functions deploy detectar-xxxxx
+   supabase secrets set ANTHROPIC_API_KEY=xxxxxx
    ```
    Sem a função, o vendedor marca as palmas arrastando o dedo sobre a foto.
 6. **(Opcional) liberar reservas vencidas a cada minuto:** ative a extensão `pg_cron` e rode a linha comentada no fim do SQL.
