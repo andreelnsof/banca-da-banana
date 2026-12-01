@@ -1,0 +1,56 @@
+# Publica o Banana Checker no GitHub Pages, injetando as variáveis dos Secrets.
+#
+# Configure uma vez em Settings do repositório:
+#   Secrets and variables > Actions > Secrets:    SUPABASE_URL, SUPABASE_ANON_KEY
+#   Secrets and variables > Actions > Variables:  NOME_DA_BANCA (opcional)
+#   Pages > Build and deployment > Source:        GitHub Actions
+
+name: Deploy no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Gerar env.js e dist/
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          NOME_DA_BANCA: ${{ vars.NOME_DA_BANCA }}
+          PERMITIR_DEMO: ${{ vars.PERMITIR_DEMO }}
+        run: node scripts/build.mjs --dist
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

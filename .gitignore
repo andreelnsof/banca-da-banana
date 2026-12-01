@@ -1,0 +1,16 @@
+# Variáveis locais e arquivos gerados
+.env
+.env.*
+!.env.example
+js/env.js
+dist/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Supabase CLI
+supabase/.temp/
+supabase/.branches/
